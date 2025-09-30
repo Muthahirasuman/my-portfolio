@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muthahira Suman | Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    :root {
+      --primary-color: #9f55ff;
+      --secondary-color: #00f0ff;
+      --bg-color: #10101a;
+      --surface-color: #1c1c2e;
+      --text-color: #e0e0e0;
+      --heading-font: 'Orbitron', sans-serif;
+      --body-font: 'Poppins', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body-font);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 {
+      font-family: var(--heading-font);
+      color: #fff;
+      text-shadow: 0 0 5px var(--primary-color);
+    }
+    section { padding: 80px 0; }
+    section h2 {
+      text-align: center; font-size: 2.5rem; margin-bottom: 50px;
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+    .btn {
+      display: inline-block; padding: 12px 30px; background: transparent;
+      color: var(--primary-color); border: 2px solid var(--primary-color);
+      text-decoration: none; font-family: var(--heading-font);
+      transition: all 0.3s ease; box-shadow: 0 0 10px var(--primary-color);
+    }
+    .btn:hover {
+      background: var(--primary-color); color: #fff;
+      box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color);
+    }
+
+    /* Navbar */
+    .navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(16, 16, 26, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 20px 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo a {
+    color: #fff;
+    font-size: 1.8rem;
+    font-family: var(--heading-font);
+    text-decoration: none;
+    text-shadow: 0 0 5px var(--secondary-color);
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar nav ul li {
+    margin-left: 25px;
+}
+
+.navbar nav ul li a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar nav ul li a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+/* 🔹 Responsive Styles */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Animate hamburger */
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+    /* Hero section with fixed background */
+    .hero {
+      height: 100vh;
+      display: flex; align-items: center; text-align: center;
+      background: linear-gradient(rgba(16,16,26,0.7), rgba(16,16,26,0.9)),
+        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c') no-repeat center center/cover;
+      background-attachment: fixed;
+    }
+    .hero .container { max-width: 800px; }
+    .hero h2 { font-size: 2.5rem; }
+    .hero h3 { font-size: 3.5rem; margin: 10px 0; color: var(--primary-color); }
+    .hero .typing { color: var(--secondary-color); text-shadow: 0 0 8px var(--secondary-color); }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+    /* About & Skills */
+    .about-section .about-content {
+      max-width: 800px; margin: 0 auto 50px auto; text-align: center; font-size: 1.1rem;
+    }
+    .skills-section h3 { text-align: center; font-size: 1.8rem; margin-bottom: 30px; }
+    .skill { margin-bottom: 20px; }
+    .skill p { margin-bottom: 5px; font-weight: 600; }
+    .progress-container { width: 100%; background: var(--surface-color); border: 1px solid var(--primary-color); height: 20px; }
+    .progress-bar {
+      width: 0; height: 100%;
+      background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+      transition: width 1.5s ease-in-out;
+      text-align: right; font-size: 12px; line-height: 20px; padding-right: 5px; color: #fff; position: relative;
+    }
+    .progress-bar::after {
+      content: attr(data-skill); position: absolute; right: 10px; top: 0;
+      font-weight: bold; color: var(--bg-color);
+    }
+
+    /* Projects, Services, Timeline */
+    .project-grid, .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+    }
+    .project-card, .service-card {
+      background: var(--surface-color); border: 1px solid transparent;
+      transition: all 0.3s ease; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .project-card:hover, .service-card:hover {
+      transform: translateY(-10px); border-color: var(--primary-color);
+      box-shadow: 0 0 20px rgba(159,85,255,0.5);
+    }
+    .project-card img {
+      width: 100%; height: 180px; object-fit: cover;
+      border-bottom: 2px solid var(--primary-color); transition: transform 0.3s ease;
+    }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card .project-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+    .project-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--secondary-color); }
+    .project-card p { flex-grow: 1; }
+    .project-links { margin-top: 20px; }
+    .btn-small {
+      padding: 8px 20px; font-size: 0.9rem; margin-right: 10px;
+      text-decoration: none; color: var(--secondary-color); border: 1px solid var(--secondary-color);
+      transition: all 0.3s ease;
+    }
+    .btn-small:hover { background: var(--secondary-color); color: var(--bg-color); box-shadow: 0 0 15px var(--secondary-color); }
+    .service-card { padding: 30px; }
+    .service-card .icon-box { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px; }
+    .service-card h3 { color: var(--secondary-color); }
+
+    /* Experience timeline */
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::after {
+      content: ''; position: absolute; width: 4px; background-color: var(--surface-color);
+      border-radius: 2px; top: 0; bottom: 0; left: 50%; margin-left: -2px;
+    }
+    .timeline-item { padding: 10px 40px; position: relative; width: 50%; }
+    .timeline-item:nth-child(odd) { left: 0; }
+    .timeline-item:nth-child(even) { left: 50%; }
+    .timeline-icon {
+      position: absolute; width: 50px; height: 50px; right: -25px; top: 32px;
+      background: var(--surface-color); border: 3px solid var(--primary-color);
+      border-radius: 50%; z-index: 10; display: flex; justify-content: center; align-items: center;
+      font-size: 1.2rem; color: var(--primary-color);
+    }
+    .timeline-item:nth-child(even) .timeline-icon { left: -25px; }
+    .timeline-content {
+      padding: 20px 30px; background: var(--surface-color);
+      border-radius: 6px; border: 1px solid var(--primary-color);
+      box-shadow: 0 0 15px rgba(159,85,255,0.2);
+    }
+    .timeline-content h3 { color: var(--secondary-color); margin-bottom: 10px; }
+
+    /* Contact */
+    #contactForm { max-width: 700px; margin: 0 auto; }
+    .form-group { margin-bottom: 20px; }
+    #contactForm input, #contactForm textarea {
+      width: 100%; padding: 15px;
+      background: var(--surface-color); border: 1px solid var(--primary-color);
+      color: var(--text-color); font-family: var(--body-font); font-size: 1rem;
+    }
+    #contactForm input:focus, #contactForm textarea:focus {
+      outline: none; box-shadow: 0 0 10px var(--primary-color);
+    }
+    #submitButton { width: 100%; }
+    .message-area { text-align: center; margin-top: 20px; font-weight: bold; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 20px 0;
+      background: var(--surface-color); border-top: 1px solid var(--primary-color);
+    }
+
+    /* Scroll reveal */
+    .project-card, .service-card, .timeline-content {
+      opacity: 0; transform: translateY(50px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .project-card.visible, .service-card.visible, .timeline-content.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    .contact-section p {
+      text-align: center; max-width: 600px; margin: 0 auto 30px auto;
+    }
+ 
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        height: 100vh;
+        width: 250px;
+        background: rgba(16, 16, 26, 0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 60px 20px;
+        transition: right 0.3s ease;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+
+</style>
+
+   
+</head>
+<body>
+
+   <header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <a href="#">Muthahira</a>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <!-- Hamburger Button -->
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Hi, I'm Muthahira Suman</h2>
+            <h3>I’m a <span class="typing"></span></h3>
+            <p>A Web Developer passionate about creating beautiful and functional web experiences.</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About Me & Skills</h2>
+            <div class="about-content">
+                <p>Hello! I'm Muthahira, a web developer focused on creating interactive, responsive, and user-friendly web applications. I love experimenting with modern web technologies to bring ideas to life.</p>
+            </div>
+            <div class="skills-section">
+                <h3>My Skills</h3>
+                <div class="skill"><p>HTML</p><div class="progress-container"><div class="progress-bar" data-skill="95%"></div></div></div>
+                <div class="skill"><p>CSS</p><div class="progress-container"><div class="progress-bar" data-skill="90%"></div></div></div>
+                <div class="skill"><p>JavaScript</p><div class="progress-container"><div class="progress-bar" data-skill="85%"></div></div></div>
+                <div class="skill"><p>React</p><div class="progress-container"><div class="progress-bar" data-skill="80%"></div></div></div>
+                <div class="skill"><p>GitHub</p><div class="progress-container"><div class="progress-bar" data-skill="88%"></div></div></div>
+                 <div class="skill"><p>Bootstrap</p><div class="progress-container"><div class="progress-bar" data-skill="98%"></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <div class="project-card"><img src="calculator.jpeg" alt="Web Calculator"><div class="project-content"><h3>Web Calculator</h3><p>A fully functional calculator built with HTML, CSS, and JavaScript, showcasing strong logic and DOM manipulation skills.</p><div class="project-links"><a href="#" target="_blank" class="btn-small">View Live</a><a href="#" target="_blank" class="btn-small">GitHub</a></div></div></div>
+                <div class="project-card"><img src="engine.jpeg" alt="Search Engine"><div class="project-content"><h3>Dynamic Search Engine</h3><p>A custom search interface that queries a dataset, demonstrating skills in handling user input and filtering data in real-time.</p><div class="project-links"><a href="#" target="_blank" class="btn-small">View Live</a><a href="#" target="_blank" class="btn-small">GitHub</a></div></div></div>
+                <div class="project-card"><img src="Game.jpeg" alt="Memory Game"><div class="project-content"><h3>Memory Card Game</h3><p>An interactive memory game built with vanilla JavaScript. Features dynamic card shuffling, state management, and a timer.</p><div class="project-links"><a href="#" target="_blank" class="btn-small">View Live</a><a href="#" target="_blank" class="btn-small">GitHub</a></div></div></div>
+                <div class="project-card"><img src="hotel.jpeg" alt="Movie API App"><div class="project-content"><h3>Movie Search App (API)</h3><p>Fetches movie data from a public API to display search results and details. Highlights asynchronous JavaScript and API integration.</p><div class="project-links"><a href="#" target="_blank" class="btn-small">View Live</a><a href="#" target="_blank" class="btn-small">GitHub</a></div></div></div>
+                <div class="project-card"><img src="world clock.jpeg" alt="World Clock Dashboard"><div class="project-content"><h3>World Clock Dashboard</h3><p>A clean dashboard that displays the current time in multiple cities. A great demonstration of working with JavaScript Date objects and time zones..</p><div class="project-links"><a href="#" target="_blank" class="btn-small">View Live</a><a href="#" target="_blank" class="btn-small">GitHub</a></div></div></div> 
+                <div class="project-card"><img src="palindrome.jpeg" alt="Palindrome Checker"><div class="project-content"><h3>Palindrome Checker</h3><p>A tool to check if a word or phrase is a palindrome. A fun exercise in string manipulation and algorithmic thinking in JavaScript.</p><div class="project-links"><a href="#" target="_blank" class="btn-small">View Live</a><a href="#" target="_blank" class="btn-small">GitHub</a></div></div></div> 
+
+            </div>
+        </div>
+    </section>
+    
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2>My Expertise</h2>
+            <div class="services-grid">
+                <div class="service-card"><div class="icon-box"><i class="fas fa-lightbulb"></i></div><h3>INNOVATIVE IDEAS</h3><p>Creative and forward-thinking solutions to bring your digital vision to life.</p></div>
+                <div class="service-card"><div class="icon-box"><i class="fas fa-palette"></i></div><h3>WEB DESIGN</h3><p>Clean, modern, responsive web design focused on user-friendly interfaces.</p></div>
+                <div class="service-card"><div class="icon-box"><i class="fas fa-mobile-alt"></i></div><h3>WEB APPLICATION</h3><p>Dynamic, scalable web applications with smooth and interactive features.</p></div>
+                <div class="service-card"><div class="icon-box"><i class="fas fa-code"></i></div><h3>FRONTEND</h3><p>Building beautiful user interfaces using modern frameworks like React.js.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="experience-section">
+        <div class="container">
+            <h2>Work Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-code"></i></div><div class="timeline-content"><h3>Frontend Development</h3><p>Hands-on experience building responsive websites using HTML, CSS, and JavaScript. Skilled in using modern libraries like React.js to create engaging user experiences.</p></div></div>
+                <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-server"></i></div><div class="timeline-content"><h3>Backend Development</h3><p>Experience in backend development using Node.js and Firebase. I've built secure authentication systems and managed real-time databases for dynamic web applications.</p></div></div>
+                <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-palette"></i></div><div class="timeline-content"><h3>UI/UX Design</h3><p>Focus on creating intuitive and visually appealing user interfaces. I craft wireframes and prototypes that enhance the overall user experience.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>Have a question or want to work together? Send me a message!</p>
+            <form id="contactForm">
+                <div class="form-group"><input type="text" id="name" name="name" placeholder="Your Name" required></div>
+                <div class="form-group"><input type="email" id="email" name="email" placeholder="Your Email" required></div>
+                <div class="form-group"><textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea></div>
+                <button type="submit" id="submitButton" class="btn">Send Message</button>
+                <p id="responseMessage" class="message-area"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container"><p>&copy; 2025 Muthahira Suman. All rights reserved.</p></div>
+    </footer>
+
+    <script > 
+        document.addEventListener('DOMContentLoaded', function() {
+    const typingConfig = {
+        element: document.querySelector('.typing'),
+        words: ["Web Developer.", "UI/UX Designer.", "Creative Coder."],
+        typeSpeed: 100, deleteSpeed: 50, delay: 2000,
+    };
+    const formConfig = {
+        form: document.getElementById('contactForm'),
+        responseMessage: document.getElementById('responseMessage'),
+        submitButton: document.getElementById('submitButton'),
+        accessKey: "YOUR_ACCESS_KEY_HERE", 
+    };
+    if (typingConfig.element) {
+        let wordIndex = 0, charIndex = 0, isDeleting = false;
+        function type() {
+            const currentWord = typingConfig.words[wordIndex];
+            const currentChars = isDeleting ? currentWord.substring(0, charIndex - 1) : currentWord.substring(0, charIndex + 1);
+            typingConfig.element.textContent = currentChars;
+            if (!isDeleting && charIndex < currentWord.length) { charIndex++; setTimeout(type, typingConfig.typeSpeed); }
+            else if (isDeleting && charIndex > 0) { charIndex--; setTimeout(type, typingConfig.deleteSpeed); }
+            else { isDeleting = !isDeleting; if (!isDeleting) { wordIndex = (wordIndex + 1) % typingConfig.words.length; } setTimeout(type, typingConfig.delay); }
+        }
+        type();
+    }
+  function toggleMenu() {
+  document.querySelector(".nav-links").classList.toggle("active");
+  document.querySelector(".hamburger").classList.toggle("open");
+}
+
+
+    const skillBars = document.querySelectorAll('.progress-bar');
+    const skillObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                bar.style.width = bar.getAttribute('data-skill');
+                observer.unobserve(bar);
+            }
+        });
+    }, { root: null, threshold: 0.5 });
+    skillBars.forEach(bar => { skillObserver.observe(bar); });
+    if (formConfig.form) {
+        formConfig.form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            formConfig.submitButton.disabled = true;
+            formConfig.submitButton.innerHTML = 'Sending...';
+            const formData = new FormData(this);
+            formData.append("access_key", formConfig.accessKey);
+            const json = JSON.stringify(Object.fromEntries(formData));
+            fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: json })
+            .then(async (response) => {
+                let jsonResponse = await response.json();
+                if (response.status == 200) { formConfig.responseMessage.style.color = 'var(--secondary-color)'; formConfig.responseMessage.innerHTML = "Message sent successfully!"; }
+                else { formConfig.responseMessage.style.color = 'red'; formConfig.responseMessage.innerHTML = jsonResponse.message; }
+            })
+            .catch(error => { formConfig.responseMessage.style.color = 'red'; formConfig.responseMessage.innerHTML = "Something went wrong!"; })
+            .then(() => {
+                formConfig.form.reset();
+                formConfig.submitButton.disabled = false;
+                formConfig.submitButton.innerHTML = 'Send Message';
+                setTimeout(() => { formConfig.responseMessage.innerHTML = ''; }, 5000);
+            });
+        });
+    }
+    const animatedElements = document.querySelectorAll('.project-card, .service-card, .timeline-content');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+        });
+    }, { threshold: 0.1 });
+    animatedElements.forEach(el => { revealObserver.observe(el); });
+});
+    </script>
+</body>
+</html>
